@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:design.dga.gov.sa)",
+      "PowerShell(npm *)",
+      "PowerShell(Copy-Item *)",
+      "PowerShell($proc = Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object -First 1; if \\($proc\\) { Stop-Process -Id $proc.OwningProcess -Force; Write-Output \"Killed PID $\\($proc.OwningProcess\\)\" } else { Write-Output \"Nothing on port 3000\" })",
+      "PowerShell($proc = Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | Select-Object -First 1; if \\($proc\\) { Stop-Process -Id $proc.OwningProcess -Force; Write-Output \"Killed PID $\\($proc.OwningProcess\\) on 3001\" } else { Write-Output \"Nothing on 3001\" })",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell(Stop-Process *)",
+      "Bash(xargs grep -l \"Tab\\\\|tab\\\\|useState.*tab\\\\|step\\\\|section\")",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)"
+    ]
+  }
+}
